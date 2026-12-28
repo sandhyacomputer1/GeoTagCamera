@@ -49,6 +49,8 @@ public final class WatermarkGenerator {
 
     // Process-wide, so a copy still finishes if the screen is closed.
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
+    // Separate, so a slow preview lookup never delays saving a photo.
+    private static final ExecutorService PREVIEW_EXECUTOR = Executors.newSingleThreadExecutor();
 
     // Live preview data. Used on the main thread only.
     private static Location lookedUp;
@@ -72,21 +74,24 @@ public final class WatermarkGenerator {
         DisplayMetrics metrics = context.getResources().getDisplayMetrics();
         // Screen width minus the view's margins (32dp) and padding (24dp).
         int width = metrics.widthPixels - Math.round(8 * metrics.density);
+        // Rounded to about 11 m, so GPS jitter does not redraw the card every second.
         String key = time / 60_000 + "|" + width
                 + "|" + settings.get(CameraSettings.GPS_TAGGING) + "|"
-                + (location == null ? "none"
-                : location.getLatitude() + "," + location.getLongitude());
+                + (location == null ? "none" : String.format(Locale.US, "%.4f,%.4f",
+                location.getLatitude(), location.getLongitude()));
         if (card != null && key.equals(cardKey)) return card;
 
         boolean nearby = location != null && lookedUp != null
                 && location.distanceTo(lookedUp) < 200;
-        Bitmap full = Bitmap.createBitmap(width, width, Bitmap.Config.ARGB_8888);
-        float top = draw(context, new Canvas(full), width, width, width,
+        // The card only covers the bottom, so half the height is enough.
+        int height = width / 2;
+        Bitmap full = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        float top = draw(context, new Canvas(full), width, height, width,
                 time, location,
                 nearby ? previewAddress : null,
                 nearby ? previewMap : null);
         int cropTop = Math.max(0, (int) top);
-        Bitmap cropped = Bitmap.createBitmap(full, 0, cropTop, width, width - cropTop);
+        Bitmap cropped = Bitmap.createBitmap(full, 0, cropTop, width, height - cropTop);
 
         BitmapDrawable drawable = new BitmapDrawable(context.getResources(), cropped);
         drawable.setBounds(0, 0, cropped.getWidth(), cropped.getHeight());
@@ -108,7 +113,7 @@ public final class WatermarkGenerator {
 
         loading = true;
         Location target = new Location(location);
-        EXECUTOR.execute(() -> {
+        PREVIEW_EXECUTOR.execute(() -> {
             Address address = null;
             Bitmap map = null;
             try {
@@ -147,13 +152,23 @@ public final class WatermarkGenerator {
                 Locale.getDefault()).format(new Date(time));
     }
 
-    /** If keepOriginal is false, it is deleted only after the copy is saved. */
+    /**
+     * Call on the main thread.
+     * If keepOriginal is false, it is deleted only after the copy is saved.
+     */
     public static void createAsync(Context context, Uri original, long time,
                                    @Nullable Location location, boolean keepOriginal,
                                    Callback callback) {
         Context app = context.getApplicationContext();
+        // Reuse what the live card already loaded for this spot.
+        boolean same = location != null && lookedUp != null
+                && location.distanceTo(lookedUp) < 10;
+        Address knownAddress = same ? previewAddress : null;
+        Bitmap knownMap = same ? previewMap : null;
+        int maxSide = new CameraSettings(app).get(CameraSettings.HIGH_QUALITY) ? 4096 : 2560;
         EXECUTOR.execute(() -> {
-            boolean success = create(app, original, time, location);
+            boolean success = create(app, original, time, location,
+                    knownAddress, knownMap, maxSide);
             if (success && !keepOriginal) {
                 try {
                     app.getContentResolver().delete(original, null, null);
@@ -166,12 +181,16 @@ public final class WatermarkGenerator {
     }
 
     private static boolean create(Context context, Uri original, long time,
-                                  @Nullable Location location) {
-        Address address = location == null ? null : findAddress(context, location);
-        Bitmap map = location == null ? null : MiniMapLoader.load(
-                context, location.getLatitude(), location.getLongitude());
+                                  @Nullable Location location,
+                                  @Nullable Address address, @Nullable Bitmap map,
+                                  int largest) {
+        if (location != null && address == null) address = findAddress(context, location);
+        if (location != null && map == null) {
+            map = MiniMapLoader.load(
+                    context, location.getLatitude(), location.getLongitude());
+        }
         // Retry at a smaller size on phones with little memory.
-        for (int maxSide : new int[]{4096, 2048}) {
+        for (int maxSide : new int[]{largest, 2048}) {
             try {
                 Bitmap bitmap = decodeUpright(context, original, maxSide);
                 draw(context, new Canvas(bitmap), bitmap.getWidth(), bitmap.getHeight(),
@@ -344,12 +363,14 @@ public final class WatermarkGenerator {
             options.inSampleSize *= 2;
         }
         options.inJustDecodeBounds = false;
+        options.inMutable = true; // lets us draw on it without a copy
 
         Bitmap source;
         try (InputStream in = open(context, uri)) {
             source = BitmapFactory.decodeStream(in, null, options);
         }
         if (source == null) throw new IOException("Cannot decode photo");
+        if (rotation == 0 && !flipped && source.isMutable()) return source;
 
         Matrix matrix = new Matrix();
         if (flipped) matrix.postScale(-1, 1);

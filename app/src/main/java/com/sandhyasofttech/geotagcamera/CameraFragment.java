@@ -105,8 +105,13 @@ public class CameraFragment extends Fragment {
         @Override
         public void run() {
             if (txtWatermark == null) return;
-            txtWatermark.setText(WatermarkGenerator.buildText(requireContext(),
-                    System.currentTimeMillis(), currentLocation(), null));
+            CharSequence text = WatermarkGenerator.buildText(requireContext(),
+                    System.currentTimeMillis(), currentLocation(), null);
+            // Setting the same card again would redraw the screen for nothing
+            if (txtWatermark.getTag() != text) {
+                txtWatermark.setTag(text);
+                txtWatermark.setText(text);
+            }
             updateLocationPrompt();
             handler.postDelayed(this, 1000);
         }
@@ -228,7 +233,31 @@ public class CameraFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+        if (!isHidden()) startSession();
+    }
+
+    @Override
+    public void onPause() {
+        stopSession();
+        super.onPause();
+    }
+
+    /** Runs the camera only while the Camera tab is visible. */
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (hidden) {
+            stopSession();
+        } else {
+            locationPrompted = false; // ask again about location
+            if (isResumed()) startSession();
+        }
+    }
+
+    private void startSession() {
+        if (getView() == null) return;
         orientationListener.enable();
+        handler.removeCallbacks(watermarkTicker);
         handler.post(watermarkTicker);
         refreshThumbnail();
         if (hasPermission(Manifest.permission.CAMERA)) {
@@ -244,20 +273,11 @@ public class CameraFragment extends Fragment {
         }
     }
 
-    @Override
-    public void onPause() {
+    private void stopSession() {
         handler.removeCallbacks(watermarkTicker);
-        orientationListener.disable();
+        if (orientationListener != null) orientationListener.disable();
         locationController.stop();
         stopCamera();
-        super.onPause();
-    }
-
-    /** Asks again when the user comes back to the Camera tab. */
-    @Override
-    public void onHiddenChanged(boolean hidden) {
-        super.onHiddenChanged(hidden);
-        if (!hidden) locationPrompted = false;
     }
 
     /** Shows one popup when location is off, and nothing when it is on. */
@@ -289,7 +309,7 @@ public class CameraFragment extends Fragment {
                         .setAlwaysShow(true)
                         .build())
                 .addOnFailureListener(e -> {
-                    if (getView() == null || !isResumed()) return;
+                    if (getView() == null || !isResumed() || isHidden()) return;
                     if (e instanceof ResolvableApiException) {
                         // Google's popup turns location on without leaving the app.
                         locationSettingsLauncher.launch(new IntentSenderRequest.Builder(
@@ -397,7 +417,7 @@ public class CameraFragment extends Fragment {
                 ProcessCameraProvider.getInstance(requireContext());
         future.addListener(() -> {
             // The user may have left the screen while the camera was loading.
-            if (getView() == null || !isResumed()) return;
+            if (getView() == null || !isResumed() || isHidden()) return;
             try {
                 cameraProvider = future.get();
                 if (!bindCamera()) showMessage(R.string.camera_unavailable);
@@ -430,10 +450,8 @@ public class CameraFragment extends Fragment {
             preview.setSurfaceProvider(previewView.getSurfaceProvider());
             boundHighQuality = settings.get(CameraSettings.HIGH_QUALITY);
             imageCapture = new ImageCapture.Builder()
-                    .setCaptureMode(boundHighQuality
-                            ? ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY
-                            : ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
-                    .setJpegQuality(boundHighQuality ? 100 : 85)
+                    .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+                    .setJpegQuality(boundHighQuality ? 95 : 85)
                     .setTargetRotation(targetRotation)
                     .build();
 
@@ -571,7 +589,7 @@ public class CameraFragment extends Fragment {
             Uri uri = found;
             ContextCompat.getMainExecutor(appContext).execute(() -> {
                 finishCapture();
-                if (uri == null || !isResumed()) {
+                if (uri == null || !isResumed() || isHidden()) {
                     showToast(appContext, R.string.photo_saved);
                 } else {
                     showPreview(uri, original);
@@ -582,7 +600,7 @@ public class CameraFragment extends Fragment {
 
     /** Opens the large view, unless the user has already left the camera screen. */
     private void showPreview(@Nullable Uri shown, @Nullable Uri original) {
-        if (shown == null || getView() == null || !isResumed()) return;
+        if (shown == null || getView() == null || !isResumed() || isHidden()) return;
         if (getChildFragmentManager().isStateSaved() || getChildFragmentManager()
                 .findFragmentByTag(CapturePreviewDialog.TAG) != null) {
             return;
