@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Minimum time the branded screen stays visible. Use 0 for none. -->
+    <integer name="splash_min_duration_ms">700</integer>
+</resources>

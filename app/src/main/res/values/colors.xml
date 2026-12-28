@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gt_navy">#142B45</color>
+    <color name="gt_teal">#14B8A6</color>
+    <color name="gt_white">#FFFFFF</color>
+    <color name="gt_background">#FFFFFF</color>
+    <color name="gt_surface">#F1F5F9</color>
+    <color name="gt_camera_bar">#F1F5F9</color>
+    <color name="gt_text">#142B45</color>
+    <color name="gt_text_secondary">#475569</color>
+    <color name="gt_primary">#142B45</color>
+    <color name="gt_on_primary">#FFFFFF</color>
+    <color name="gt_glow">#1F14B8A6</color>
+    <color name="gt_glow_end">#0014B8A6</color>
+    <color name="gt_watermark_bg">#99000000</color>
+    <color name="gt_map_pin">#E53935</color>
+</resources>

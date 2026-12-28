@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gt_background">#0F172A</color>
+    <color name="gt_surface">#1E293B</color>
+    <color name="gt_camera_bar">#1E293B</color>
+    <color name="gt_text">#FFFFFF</color>
+    <color name="gt_text_secondary">#CBD5E1</color>
+    <color name="gt_primary">#14B8A6</color>
+    <color name="gt_on_primary">#0F172A</color>
+
+
+</resources>

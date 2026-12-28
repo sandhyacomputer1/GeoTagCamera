@@ -1,0 +1,152 @@
+<resources>
+    <string name="app_name">GeoTag Camera</string>
+    <string name="tagline">Capture • Geotag • Explore</string>
+    <string name="logo_description">GeoTag Camera logo</string>
+    <string name="loading">Loading</string>
+    <string name="camera_placeholder">Camera screen coming next</string>
+    <string name="theme_light">Light theme</string>
+    <string name="theme_dark">Dark theme</string>
+    <string name="theme_system">System default</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="photo_map">Photo Map</string>
+    <string name="filter_geotagged">Geotagged photos</string>
+    <string name="map_empty">No photo locations yet</string>
+    <string name="location_title">Location details</string>
+    <string name="location_details">Select a marker to see its photo location.</string>
+
+    <string name="gps_searching">Searching GPS…</string>
+    <string name="flash">Flash</string>
+    <string name="switch_camera">Switch camera</string>
+    <string name="capture">Capture photo</string>
+    <string name="camera_settings">Camera settings</string>
+    <string name="watermark_placeholder">Location • Latitude, longitude • Date and time</string>
+
+    <string name="nav_gallery">Gallery</string>
+    <string name="nav_camera">Camera</string>
+    <string name="nav_map">Map</string>
+
+    <string name="search_photos">Search photos</string>
+    <string name="filter_all">All Photos</string>
+    <string name="filter_today">Today</string>
+    <string name="filter_week">This Week</string>
+    <string name="field_visit">Field Visit</string>
+    <string name="photo_description">Photo</string>
+    <string name="empty_title">No photos yet</string>
+    <string name="empty_message">Photos you capture will appear here.</string>
+
+    <string name="storage_permission_title">Storage permission</string>
+    <string name="storage_needed">Storage permission is needed to save photos on this Android version.</string>
+    <string name="storage_denied_settings">Storage access is blocked. Open Settings, choose Permissions, then allow Storage.</string>
+    <string name="storage_allowed">Storage allowed. Tap capture again.</string>
+    <string name="photo_saved">Photo saved</string>
+    <string name="photo_save_failed">Couldn’t save the photo. Check free storage.</string>
+    <string name="photo_capture_failed">Couldn’t take the photo. Try again.</string>
+    <string name="no_viewer">No app can open this photo</string>
+
+    <string name="flash_off">Flash off</string>
+    <string name="flash_on">Flash on</string>
+    <string name="flash_auto">Flash auto</string>
+    <string name="flash_unavailable">This camera has no flash</string>
+    <string name="switch_failed">Couldn’t switch camera</string>
+
+    <string name="camera_permission_title">Camera permission</string>
+    <string name="camera_permission_needed">Camera permission is needed to take photos. Tap to allow.</string>
+    <string name="camera_rationale">GeoTag Camera uses the camera to show the preview and take photos.</string>
+    <string name="camera_denied_settings">Camera access is blocked. Open Settings, choose Permissions, then allow Camera.</string>
+    <string name="camera_unavailable">The camera is unavailable. Close other camera apps and reopen this screen.</string>
+    <string name="continue_label">Continue</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="not_now">Not now</string>
+    <string name="gps_found">Location found (±%1$d m)</string>
+    <string name="gps_found_approx">Approximate location (±%1$d m)</string>
+    <string name="gps_disabled">Location is off. Tap to turn on</string>
+    <string name="gps_denied">Location not allowed. Tap to allow</string>
+    <string name="gps_unavailable">Location unavailable</string>
+    <string name="location_permission_title">Location permission</string>
+    <string name="location_rationale">Allow location to tag your photos with where they were taken. You can still take photos without it.</string>
+    <string name="location_denied_settings">Location access is blocked. Open Settings, choose Permissions, then allow Location.</string>
+
+    <string name="settings_quality">Photo quality</string>
+    <string name="quality_high">High</string>
+    <string name="quality_standard">Standard</string>
+    <string name="option_off">Off</string>
+    <string name="option_on">On</string>
+    <string name="option_auto">Auto</string>
+    <string name="option_light">Light</string>
+    <string name="option_dark">Dark</string>
+    <string name="option_system">System</string>
+    <string name="settings_grid">Grid lines</string>
+    <string name="settings_save_original">Save original photo</string>
+    <string name="settings_watermark">Watermark</string>
+    <string name="settings_gps">GPS tagging</string>
+    <string name="settings_theme">Theme</string>
+    <string name="gps_tagging_off">GPS tagging off</string>
+    <string name="watermark_location_off">Location tagging off</string>
+    <string name="watermark_no_location">Location unavailable</string>
+    <string name="watermark_coordinates">Lat %1$.6f, Long %2$.6f (±%3$d m)</string>
+    <string name="watermark_failed">Original saved, but the watermarked copy failed</string>
+
+    <string name="watermark_lat_long">Lat %1$.6f°, Long %2$.6f°</string>
+    <string name="watermark_note">Note: Captured by GeoTag Camera</string>
+    <string name="map_credit">© OpenStreetMap contributors</string>
+
+    <string name="preview_label">Preview</string>
+    <string name="settings_label">Settings</string>
+    <string name="viewer_title">Photo</string>
+    <string name="viewer_share">Share</string>
+    <string name="viewer_delete">Delete</string>
+    <string name="viewer_show_original">Show original</string>
+    <string name="viewer_show_watermarked">Show watermarked</string>
+    <string name="viewer_no_gps">No GPS location</string>
+    <string name="viewer_no_address">Address not available</string>
+    <string name="viewer_delete_title">Delete photo?</string>
+    <string name="viewer_delete_message">This photo will be permanently deleted.</string>
+    <string name="viewer_delete_both">Both the original and watermarked copies will be permanently deleted.</string>
+    <string name="viewer_cancel">Cancel</string>
+    <string name="viewer_deleted">Photo deleted</string>
+    <string name="viewer_delete_failed">Could not delete the photo</string>
+    <string name="viewer_share_failed">Could not share the photo</string>
+    <string name="viewer_missing">This photo is no longer available</string>
+    <string name="gallery_permission_title">Photo access needed</string>
+    <string name="gallery_permission_message">Allow access so the Gallery can show your GeoTag Camera photos.</string>
+    <string name="gallery_permission_settings">Photo access is turned off. Allow it in Settings under Permissions.</string>
+    <string name="gallery_allow">Allow access</string>
+    <string name="gallery_find_older">Find older photos</string>
+    <string name="gallery_error_title">Could not load photos</string>
+    <string name="gallery_error_message">Something went wrong while reading your photos.</string>
+    <string name="gallery_retry">Try again</string>
+    <string name="gallery_no_match_title">No matching photos</string>
+    <string name="gallery_no_match_message">Try another search or filter.</string>
+
+    <string name="gallery_selected">%1$d selected</string>
+    <string name="gallery_select_all">Select all</string>
+    <string name="gallery_clear">Clear selection</string>
+    <string name="gallery_share_limit">Share up to %1$d photos at a time</string>
+    <string name="gallery_delete_title">Delete selected photos?</string>
+    <string name="gallery_delete_message">Selected: %1$d. Original and watermarked copies will both be permanently deleted.</string>
+    <string name="gallery_deleted">Deleted</string>
+    <string name="map_style">Map style</string>
+    <string name="map_refresh">Refresh photos</string>
+    <string name="map_my_location">My location</string>
+    <string name="map_previous">Previous</string>
+    <string name="map_next">Next</string>
+    <string name="map_view_photo">View photo</string>
+
+    <string name="map_msg_permission">Location permission denied. Saved photos still show on the map.</string>
+    <string name="map_msg_location_off">Turn on location services</string>
+    <string name="map_msg_no_fix">Could not get your location</string>
+    <string name="map_msg_offline">You are offline. Only cached map areas will show.</string>
+    <string name="map_msg_load_failed">Could not load the map</string>
+    <string name="map_msg_open_failed">Could not open this photo</string>
+    <string name="map_msg_photos_failed">Could not load your photos</string>
+    <string name="map_msg_refreshed">Map refreshed. Geotagged photos: %1$d</string>
+    <string name="map_msg_no_key">Add your MapTiler key to use Satellite</string>
+    <string name="map_msg_count">%1$d of %2$d</string>
+    <string-array name="map_msg_styles">
+        <item>Follow app theme</item>
+        <item>Normal</item>
+        <item>Dark</item>
+        <item>Satellite</item>
+    </string-array>
+</resources>

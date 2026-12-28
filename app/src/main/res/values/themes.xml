@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.GeoTagCamera" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/gt_primary</item>
+        <item name="colorOnPrimary">@color/gt_on_primary</item>
+        <item name="colorSecondary">@color/gt_teal</item>
+        <item name="colorSurface">@color/gt_surface</item>
+        <item name="colorOnSurface">@color/gt_text</item>
+        <item name="android:colorBackground">@color/gt_background</item>
+        <item name="android:statusBarColor">@color/gt_camera_bar</item>
+        <item name="android:navigationBarColor">@color/gt_camera_bar</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+    </style>
+
+    <style name="Theme.GeoTagCamera" parent="Base.Theme.GeoTagCamera" />
+
+    <style name="Theme.GeoTagCamera.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/gt_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_geotag_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.GeoTagCamera</item>
+    </style>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/actionShare"
+        android:icon="@drawable/ic_share"
+        android:title="@string/viewer_share"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/actionDelete"
+        android:icon="@drawable/ic_delete"
+        android:title="@string/viewer_delete"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/actionSelectAll"
+        android:title="@string/gallery_select_all"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/actionClear"
+        android:title="@string/gallery_clear"
+        app:showAsAction="never" />
+</menu>

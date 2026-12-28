@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Change these to switch map provider. OpenFreeMap needs no API key. -->
+    <string name="map_style_light" translatable="false">https://tiles.openfreemap.org/styles/liberty</string>
+    <string name="map_style_dark" translatable="false">https://tiles.openfreemap.org/styles/dark</string>
+</resources>
