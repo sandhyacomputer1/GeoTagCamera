@@ -16,6 +16,7 @@ import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
 import android.os.Bundle;
+import android.view.Menu;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -37,7 +38,6 @@ import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.location.Priority;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.chip.Chip;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import org.maplibre.android.MapLibre;
 import org.maplibre.android.camera.CameraUpdateFactory;
@@ -75,7 +75,8 @@ public class MapFragment extends Fragment {
     private static final String STYLE_SATELLITE =
             "https://api.maptiler.com/maps/hybrid/style.json?key=" + MAPTILER_KEY;
     private static final String PREFS = "map_prefs";
-    private static final String KEY_STYLE = "style"; // 0 auto, 1 normal, 2 dark, 3 satellite
+    private static final String KEY_THEME = "theme"; // 0 system, 1 light, 2 dark
+    private static final String KEY_TYPE = "type";   // 0 normal, 1 satellite
     private static final String SRC_PHOTOS = "photos", SRC_ME = "me";
     private static final String L_CLUSTER = "clusters", L_COUNT = "cluster-count",
             L_DOT = "photo-dot", L_THUMB = "photo-thumb";
@@ -120,10 +121,30 @@ public class MapFragment extends Fragment {
         setupSheet(view);
 
         androidx.appcompat.widget.Toolbar toolbar = view.findViewById(R.id.toolbarMap);
+        Menu menu = toolbar.getMenu();
+        int[] themes = {R.id.theme_system, R.id.theme_light, R.id.theme_dark};
+        menu.findItem(themes[prefs().getInt(KEY_THEME, 0)]).setChecked(true);
+        menu.findItem(prefs().getInt(KEY_TYPE, 0) == 1
+                ? R.id.type_satellite : R.id.type_normal).setChecked(true);
         toolbar.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.action_map_style) showStyleDialog();
-            else if (item.getItemId() == R.id.action_map_refresh) refresh();
-            else return false;
+            int id = item.getItemId();
+            if (id == R.id.theme_system) setMapTheme(0);
+            else if (id == R.id.theme_light) setMapTheme(1);
+            else if (id == R.id.theme_dark) setMapTheme(2);
+            else if (id == R.id.type_normal) setMapType(0);
+            else if (id == R.id.type_satellite) {
+                if (MAPTILER_KEY.isEmpty()) {
+                    toast(R.string.map_msg_no_key);
+                    return true;
+                }
+                setMapType(1);
+            } else if (id == R.id.action_map_refresh) {
+                refresh();
+                return true;
+            } else {
+                return false; // lets the two submenus open
+            }
+            item.setChecked(true);
             return true;
         });
         // The toolbar already has the style button
@@ -149,13 +170,13 @@ public class MapFragment extends Fragment {
 
     private void applyStyle() {
         if (map == null) return;
-        int choice = prefs().getInt(KEY_STYLE, 0);
+        int theme = prefs().getInt(KEY_THEME, 0);
         boolean night = (getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        boolean dark = choice == 2 || (choice == 0 && night);
+        boolean dark = theme == 2 || (theme == 0 && night);
+        boolean satellite = prefs().getInt(KEY_TYPE, 0) == 1 && !MAPTILER_KEY.isEmpty();
         style = null;
-        String url = dark ? STYLE_DARK : STYLE_LIGHT;
-        if (choice == 3 && !MAPTILER_KEY.isEmpty()) url = STYLE_SATELLITE;
+        String url = satellite ? STYLE_SATELLITE : dark ? STYLE_DARK : STYLE_LIGHT;
         map.setStyle(new Style.Builder().fromUri(url), loaded -> {
             if (mapView == null) return;
             style = loaded;
@@ -164,20 +185,15 @@ public class MapFragment extends Fragment {
         });
     }
 
-    private void showStyleDialog() {
-        String[] names = getResources().getStringArray(R.array.map_msg_styles);
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(R.string.map_style)
-                .setSingleChoiceItems(names, prefs().getInt(KEY_STYLE, 0), (dialog, which) -> {
-                    dialog.dismiss();
-                    if (which == 3 && MAPTILER_KEY.isEmpty()) {
-                        toast(R.string.map_msg_no_key);
-                        return;
-                    }
-                    prefs().edit().putInt(KEY_STYLE, which).apply();
-                    applyStyle();
-                })
-                .show();
+    private void setMapTheme(int theme) {
+        prefs().edit().putInt(KEY_THEME, theme).apply();
+        if (prefs().getInt(KEY_TYPE, 0) == 1) toast(R.string.map_msg_theme_normal_only);
+        else applyStyle();
+    }
+
+    private void setMapType(int type) {
+        prefs().edit().putInt(KEY_TYPE, type).apply();
+        applyStyle();
     }
 
     private void addLayers(Style s) {

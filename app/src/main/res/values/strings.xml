@@ -149,4 +149,14 @@
         <item>Dark</item>
         <item>Satellite</item>
     </string-array>
+
+
+    <string name="map_msg_theme">Map theme</string>
+    <string name="map_msg_theme_system">System default</string>
+    <string name="map_msg_theme_light">Light</string>
+    <string name="map_msg_theme_dark">Dark</string>
+    <string name="map_msg_theme_normal_only">Theme applies to the Normal map</string>
+    <string name="map_msg_type_normal">Normal map</string>
+    <string name="map_msg_type_satellite">Satellite map</string>
+    <string name="map_msg_refresh">Refresh</string>
 </resources>

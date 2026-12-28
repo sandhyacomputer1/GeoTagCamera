@@ -1,5 +1,6 @@
 package com.sandhyasofttech.geotagcamera;
 
+
 import android.Manifest;
 import android.content.ContentResolver;
 import android.content.ContentUris;
