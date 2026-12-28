@@ -5,19 +5,54 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_splash"
+    android:clipChildren="false"
     android:fitsSystemWindows="true">
 
-    <ImageView
-        android:id="@+id/imgLogo"
-        android:layout_width="192dp"
-        android:layout_height="192dp"
-        android:contentDescription="@string/logo_description"
-        android:src="@drawable/ic_geotag_logo"
+    <FrameLayout
+        android:id="@+id/logoStage"
+        android:layout_width="260dp"
+        android:layout_height="260dp"
+        android:clipChildren="false"
         app:layout_constraintBottom_toTopOf="@id/textGroup"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_chainStyle="packed" />
+        app:layout_constraintVertical_chainStyle="packed">
+
+        <View
+            android:id="@+id/ringOne"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:layout_gravity="center_horizontal|bottom"
+            android:layout_marginBottom="-55dp"
+            android:alpha="0"
+            android:background="@drawable/splash_ring" />
+
+        <View
+            android:id="@+id/ringTwo"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:layout_gravity="center_horizontal|bottom"
+            android:layout_marginBottom="-55dp"
+            android:alpha="0"
+            android:background="@drawable/splash_ring" />
+
+        <View
+            android:id="@+id/logoShadow"
+            android:layout_width="110dp"
+            android:layout_height="16dp"
+            android:layout_gravity="center_horizontal|bottom"
+            android:layout_marginBottom="27dp"
+            android:background="@drawable/splash_shadow" />
+
+        <ImageView
+            android:id="@+id/imgLogo"
+            android:layout_width="176dp"
+            android:layout_height="150dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/logo_description"
+            android:src="@drawable/map" />
+    </FrameLayout>
 
     <LinearLayout
         android:id="@+id/textGroup"
@@ -25,25 +60,32 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="vertical"
-        android:paddingHorizontal="24dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:paddingHorizontal="20dp"
+        app:layout_constraintBottom_toTopOf="@id/progressSplash"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imgLogo">
+        app:layout_constraintTop_toBottomOf="@id/logoStage">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
+            android:letterSpacing="0.02"
             android:text="@string/app_name"
             android:textColor="@color/gt_text"
-            android:textSize="28sp"
+            android:textSize="30sp"
             android:textStyle="bold" />
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="10dp"
+            android:background="@color/gt_teal" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:gravity="center"
             android:text="@string/tagline"
             android:textColor="@color/gt_text_secondary"
@@ -51,15 +93,88 @@
     </LinearLayout>
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/progressSplash"
         android:layout_width="120dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="56dp"
+        android:layout_marginBottom="64dp"
         android:contentDescription="@string/loading"
         android:indeterminate="true"
         app:indicatorColor="@color/gt_teal"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/footerGroup"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.536"
         app:layout_constraintStart_toStartOf="parent"
         app:trackColor="@color/gt_surface"
         app:trackCornerRadius="2dp" />
+
+    <LinearLayout
+        android:id="@+id/footerGroup"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:letterSpacing="0.08"
+            android:text="@string/splash_company"
+            android:textColor="@color/gt_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="16dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_flag_india" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:letterSpacing="0.3"
+                android:text="@string/splash_country"
+                android:textColor="@color/gt_text_secondary"
+                android:textSize="12sp" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="16dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_flag_india" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:text="@string/version"
+                android:textColor="@color/gt_text_secondary"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

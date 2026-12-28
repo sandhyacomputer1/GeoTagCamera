@@ -14,4 +14,7 @@
     <color name="gt_glow_end">#0014B8A6</color>
     <color name="gt_watermark_bg">#99000000</color>
     <color name="gt_map_pin">#E53935</color>
+    <string name="capture_preview_title">Photo preview</string>
+    <color name="preview_accent">#14B8A6</color>
+    <color name="preview_on_accent">#142B45</color>
 </resources>

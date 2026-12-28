@@ -159,4 +159,18 @@
     <string name="map_msg_type_normal">Normal map</string>
     <string name="map_msg_type_satellite">Satellite map</string>
     <string name="map_msg_refresh">Refresh</string>
+
+    <string name="capture_preview">Last photo. Tap to open.</string>
+    <string name="capture_close">Close</string>
+    <string name="capture_retake">Retake</string>
+    <string name="capture_retake_title">Retake photo?</string>
+    <string name="capture_retake_message">This photo will be deleted so you can take a new one.</string>
+    <string name="location_off_title">Location is off</string>
+    <string name="location_off_message">Turn on location to add GPS details to your photos.</string>
+    <string name="satellite_tile_url" translatable="false">https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=t3icRPSwyJpDOUvIR7iE
+    </string>
+    <string name="splash_company">SANDHYA SOFTTECH PVT LTD</string>
+    <string name="splash_country"> MADE IN INDIA</string>
+    <string name="version"> version 1.0.1</string>
+
 </resources>
