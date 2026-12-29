@@ -17,64 +17,68 @@
         android:id="@+id/bottomBarHolder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/gt_camera_bar">
+        android:background="@drawable/bg_bottom_bar">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="112dp"
+            android:layout_height="100dp"
             android:baselineAligned="false"
-            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <Space
                 android:layout_width="0dp"
                 android:layout_height="1dp"
-                android:layout_weight="1" />
+                android:layout_weight="0.5" />
 
             <TextView
                 android:id="@+id/barGallery"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
+                android:layout_height="72dp"
+                android:layout_gravity="bottom"
                 android:layout_weight="1"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:drawablePadding="8dp"
-                android:gravity="center"
-                android:paddingTop="6dp"
+                android:drawablePadding="4dp"
+                android:gravity="center_horizontal"
+                android:paddingTop="14dp"
                 android:text="@string/nav_gallery"
                 android:textColor="@color/bar_item_color"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 app:drawableTint="@color/bar_item_color"
-                app:drawableTopCompat="@drawable/ic_photo" />
+                app:drawableTopCompat="@drawable/ic_nav_gallery" />
 
             <ImageButton
                 android:id="@+id/barCamera"
-                android:layout_width="76dp"
-                android:layout_height="76dp"
-                android:background="@drawable/bg_capture"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_gravity="top"
+                android:layout_marginHorizontal="4dp"
+                android:background="@drawable/bg_fab_center"
                 android:contentDescription="@string/nav_camera"
+                android:elevation="6dp"
                 android:scaleType="center"
                 android:src="@drawable/ic_camera"
-                app:tint="@color/gt_navy" />
+                app:tint="@color/gt_on_primary" />
 
             <TextView
                 android:id="@+id/barMap"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
+                android:layout_height="72dp"
+                android:layout_gravity="bottom"
                 android:layout_weight="1"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:drawablePadding="8dp"
-                android:gravity="center"
-                android:paddingTop="6dp"
+                android:drawablePadding="4dp"
+                android:gravity="center_horizontal"
+                android:paddingTop="14dp"
                 android:text="@string/nav_map"
                 android:textColor="@color/bar_item_color"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 app:drawableTint="@color/bar_item_color"
-                app:drawableTopCompat="@drawable/ic_map" />
+                app:drawableTopCompat="@drawable/ic_nav_map" />
 
             <Space
                 android:layout_width="0dp"
                 android:layout_height="1dp"
-                android:layout_weight="1" />
+                android:layout_weight="0.5" />
         </LinearLayout>
     </FrameLayout>
 </LinearLayout>

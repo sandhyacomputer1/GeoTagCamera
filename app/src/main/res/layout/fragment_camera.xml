@@ -56,12 +56,14 @@
             app:tint="@color/gt_text" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!-- Reaches behind the raised part of the bar, so its round corners show. -->
     <FrameLayout
         android:id="@+id/previewContainer"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:layout_marginBottom="44dp"
         android:background="#000000"
-        app:layout_constraintBottom_toTopOf="@id/bottomBar"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/topBar" />
@@ -77,23 +79,25 @@
     <LinearLayout
         android:id="@+id/bottomBar"
         android:layout_width="match_parent"
-        android:layout_height="112dp"
+        android:layout_height="100dp"
+        android:background="@drawable/bg_bottom_bar"
         android:baselineAligned="false"
-        android:gravity="center_vertical"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="72dp"
+            android:layout_gravity="bottom"
             android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="12dp">
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/imgThumbnail"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
                 android:background="@color/gt_background"
                 android:contentDescription="@string/preview_label"
                 android:scaleType="centerCrop"
@@ -102,62 +106,71 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:text="@string/preview_label"
                 android:textColor="@color/gt_text"
-                android:textSize="12sp" />
+                android:textSize="11sp" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/btnGallery"
             android:layout_width="0dp"
-            android:layout_height="64dp"
+            android:layout_height="72dp"
+            android:layout_gravity="bottom"
             android:layout_weight="1"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:drawablePadding="8dp"
-            android:gravity="center"
-            android:paddingTop="6dp"
+            android:drawablePadding="4dp"
+            android:gravity="center_horizontal"
+            android:paddingTop="14dp"
             android:text="@string/nav_gallery"
             android:textColor="@color/gt_text"
-            android:textSize="12sp"
+            android:textSize="11sp"
             app:drawableTint="@color/gt_text"
-            app:drawableTopCompat="@drawable/ic_photo" />
+            app:drawableTopCompat="@drawable/ic_nav_gallery" />
 
         <ImageButton
             android:id="@+id/btnCapture"
-            android:layout_width="76dp"
-            android:layout_height="76dp"
-            android:background="@drawable/bg_capture"
-            android:contentDescription="@string/capture" />
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="top"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/bg_fab_center"
+            android:contentDescription="@string/capture"
+            android:elevation="6dp"
+            android:scaleType="center"
+            android:src="@drawable/ic_nav_camera"
+            app:tint="@color/gt_on_primary" />
 
         <TextView
             android:id="@+id/btnMap"
             android:layout_width="0dp"
-            android:layout_height="64dp"
+            android:layout_height="72dp"
+            android:layout_gravity="bottom"
             android:layout_weight="1"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:drawablePadding="8dp"
-            android:gravity="center"
-            android:paddingTop="6dp"
+            android:drawablePadding="4dp"
+            android:gravity="center_horizontal"
+            android:paddingTop="14dp"
             android:text="@string/nav_map"
             android:textColor="@color/gt_text"
-            android:textSize="12sp"
+            android:textSize="11sp"
             app:drawableTint="@color/gt_text"
-            app:drawableTopCompat="@drawable/ic_map" />
+            app:drawableTopCompat="@drawable/ic_nav_map" />
 
         <TextView
             android:id="@+id/btnSettings"
             android:layout_width="0dp"
-            android:layout_height="64dp"
+            android:layout_height="72dp"
+            android:layout_gravity="bottom"
             android:layout_weight="1"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:drawablePadding="8dp"
-            android:gravity="center"
-            android:paddingTop="6dp"
+            android:drawablePadding="4dp"
+            android:gravity="center_horizontal"
+            android:paddingTop="14dp"
             android:text="@string/settings_label"
             android:textColor="@color/gt_text"
-            android:textSize="12sp"
+            android:textSize="11sp"
             app:drawableTint="@color/gt_text"
-            app:drawableTopCompat="@drawable/ic_tune" />
+            app:drawableTopCompat="@drawable/ic_nav_settings" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -172,5 +172,5 @@
     <string name="splash_company">SANDHYA SOFTTECH PVT LTD</string>
     <string name="splash_country"> MADE IN INDIA</string>
     <string name="version"> version 1.0.1</string>
-
+    <string name="gallery_search_hint">Search date, address or location</string>
 </resources>

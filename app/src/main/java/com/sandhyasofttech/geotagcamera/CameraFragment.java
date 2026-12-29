@@ -1,7 +1,7 @@
 package com.sandhyasofttech.geotagcamera;
 
 import android.Manifest;
-import android.content.ActivityNotFoundException;
+import android.annotation.SuppressLint;
 import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
@@ -17,7 +17,9 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
 import android.provider.Settings;
+import android.view.GestureDetector;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.OrientationEventListener;
 import android.view.Surface;
 import android.view.View;
@@ -59,6 +61,7 @@ import com.google.common.util.concurrent.ListenableFuture;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -92,12 +95,13 @@ public class CameraFragment extends Fragment {
     private AlertDialog dialog;
     private Uri latestPhoto;
     private AlertDialog locationDialog;
+    private PhotoRepository previewRepository;
     private boolean locationPrompted;
 
     private boolean permissionAsked;
     private boolean capturing;
     private boolean boundHighQuality;
-    private int lensFacing = CameraSelector.LENS_FACING_BACK;
+    private int lensFacing = CameraSelector.LENS_FACING_FRONT; // selfie first
     private int flashMode = ImageCapture.FLASH_MODE_OFF;
     private int targetRotation = Surface.ROTATION_0;
 
@@ -161,6 +165,8 @@ public class CameraFragment extends Fragment {
             lensFacing = savedInstanceState.getInt(KEY_LENS, lensFacing);
         }
         setUpPreview(view.findViewById(R.id.previewContainer));
+        setUpDoubleTap(view.findViewById(R.id.previewContainer));
+        previewRepository = new PhotoRepository(requireContext());
 
         txtGpsStatus = view.findViewById(R.id.txtGpsStatus);
         txtWatermark = view.findViewById(R.id.txtWatermark);
@@ -228,6 +234,24 @@ public class CameraFragment extends Fragment {
         container.addView(txtCameraMessage, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+    }
+
+    @SuppressLint("ClickableViewAccessibility") // the switch button does the same
+    private void setUpDoubleTap(View container) {
+        GestureDetector detector = new GestureDetector(requireContext(),
+                new GestureDetector.SimpleOnGestureListener() {
+                    @Override
+                    public boolean onDown(@NonNull MotionEvent e) {
+                        return true;
+                    }
+
+                    @Override
+                    public boolean onDoubleTap(@NonNull MotionEvent e) {
+                        switchCamera();
+                        return true;
+                    }
+                });
+        container.setOnTouchListener((v, event) -> detector.onTouchEvent(event));
     }
 
     @Override
@@ -642,18 +666,45 @@ public class CameraFragment extends Fragment {
         });
     }
 
+    /** Opens the last photo inside the app, with Share and Delete. */
     private void openLatestPhoto() {
-        if (latestPhoto == null) {
+        Uri latest = latestPhoto;
+        if (latest == null) {
             toast(R.string.empty_title);
             return;
         }
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW)
-                    .setDataAndType(latestPhoto, "image/jpeg")
-                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
-        } catch (ActivityNotFoundException e) {
-            toast(R.string.no_viewer);
+        boolean[] opened = {false};
+        // The repository finds the original that belongs to a watermarked copy.
+        previewRepository.load(new PhotoRepository.Callback() {
+            @Override
+            public void onLoaded(@NonNull List<PhotoModel> photos) {
+                if (opened[0]) return;
+                opened[0] = true;
+                for (PhotoModel photo : photos) {
+                    if (latest.equals(photo.getDisplayUri())) {
+                        showLatest(latest,
+                                photo.hasBothVersions() ? photo.getOriginalUri() : null);
+                        return;
+                    }
+                }
+                showLatest(latest, null);
+            }
+
+            @Override
+            public void onError(@NonNull PhotoRepository.Error error) {
+                if (getView() != null) toast(R.string.viewer_missing);
+            }
+        });
+    }
+
+    private void showLatest(Uri shown, @Nullable Uri original) {
+        if (getView() == null || !isResumed() || isHidden()
+                || getChildFragmentManager().isStateSaved() || getChildFragmentManager()
+                .findFragmentByTag(CapturePreviewDialog.TAG) != null) {
+            return;
         }
+        CapturePreviewDialog.createForDelete(shown, original)
+                .show(getChildFragmentManager(), CapturePreviewDialog.TAG);
     }
 
     private boolean hasFlash() {
@@ -746,6 +797,8 @@ public class CameraFragment extends Fragment {
         dialog = null;
         if (locationDialog != null) locationDialog.dismiss();
         locationDialog = null;
+        previewRepository.close();
+        previewRepository = null;
         locationController.detach();
         cameraState = null;
         orientationListener = null;

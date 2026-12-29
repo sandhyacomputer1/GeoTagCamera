@@ -15,6 +15,7 @@ import android.provider.Settings;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.view.animation.AnimationUtils;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -77,6 +78,8 @@ public class GalleryFragment extends Fragment {
     private List<PhotoModel> allPhotos;
     private PhotoRepository.Error error;
     private boolean permanentlyDenied;
+    /** Animate the grid the next time photos are shown. */
+    private boolean animateNext;
 
     private final ActivityResultLauncher<String[]> permissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(),
@@ -94,6 +97,9 @@ public class GalleryFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         recycler = view.findViewById(R.id.recyclerPhotos);
+        recycler.setLayoutAnimation(AnimationUtils.loadLayoutAnimation(
+                requireContext(), R.anim.gallery_layout_in));
+        animateNext = true;
         toolbar = view.findViewById(R.id.toolbarGallery);
         toolbar.setNavigationOnClickListener(v -> clearSelection());
         toolbar.setOnMenuItemClickListener(item -> {
@@ -146,7 +152,10 @@ public class GalleryFragment extends Fragment {
         updateSelectionUi();
 
         chips.addOnButtonCheckedListener((group, id, checked) -> {
-            if (checked) render(true);
+            if (checked) {
+                animateNext = true;
+                render(true);
+            }
         });
         search.addTextChangedListener(new TextWatcher() {
             @Override
@@ -180,6 +189,16 @@ public class GalleryFragment extends Fragment {
     }
 
     @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        backCallback.setEnabled(!hidden && selection.isActive());
+        if (!hidden) {
+            playListAnimation();
+            reload();
+        }
+    }
+
+    @Override
     public void onDestroyView() {
         handler.removeCallbacks(searchTask);
         repository.close();
@@ -196,6 +215,12 @@ public class GalleryFragment extends Fragment {
         emptyAction = null;
         allPhotos = null;
         super.onDestroyView();
+    }
+
+    private void playListAnimation() {
+        if (recycler == null) return;
+        recycler.scheduleLayoutAnimation();
+        recycler.invalidate();
     }
 
     private void reload() {
@@ -249,6 +274,10 @@ public class GalleryFragment extends Fragment {
         boolean toTop = scrollToTop || !recycler.canScrollVertically(-1);
         adapter.submitPhotos(shown, () -> {
             if (toTop && recycler != null) recycler.scrollToPosition(0);
+            if (animateNext && !shown.isEmpty()) {
+                animateNext = false;
+                playListAnimation();
+            }
         });
         updateEmptyState(shown.isEmpty(), !query.isEmpty() || chip != R.id.chipAll);
     }
@@ -368,7 +397,7 @@ public class GalleryFragment extends Fragment {
         if (toolbar == null) return;
         boolean active = selection.isActive();
         adapter.setSelection(active, selection.getIds());
-        backCallback.setEnabled(active && isResumed());
+        backCallback.setEnabled(active && isResumed() && !isHidden());
         toolbar.getMenu().clear();
         if (active) {
             toolbar.setTitle(getString(R.string.gallery_selected, selection.size()));

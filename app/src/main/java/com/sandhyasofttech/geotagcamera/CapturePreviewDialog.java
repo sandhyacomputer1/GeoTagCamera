@@ -13,6 +13,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -36,6 +37,7 @@ public class CapturePreviewDialog extends DialogFragment {
 
     private static final String ARG_SHOWN = "shown";
     private static final String ARG_ORIGINAL = "original";
+    private static final String ARG_DELETE = "delete_mode";
 
     private final PhotoDeleter deleter = new PhotoDeleter(this, this::onDeleteFinished);
 
@@ -48,6 +50,19 @@ public class CapturePreviewDialog extends DialogFragment {
         CapturePreviewDialog dialog = new CapturePreviewDialog();
         dialog.setArguments(args);
         return dialog;
+    }
+
+    /** For an earlier photo: the second button says Delete instead of Retake. */
+    @NonNull
+    public static CapturePreviewDialog createForDelete(@NonNull Uri shown,
+                                                       @Nullable Uri original) {
+        CapturePreviewDialog dialog = create(shown, original);
+        dialog.requireArguments().putBoolean(ARG_DELETE, true);
+        return dialog;
+    }
+
+    private boolean isDeleteMode() {
+        return requireArguments().getBoolean(ARG_DELETE);
     }
 
     @Override
@@ -70,7 +85,9 @@ public class CapturePreviewDialog extends DialogFragment {
                 .into((ImageView) view.findViewById(R.id.imgCapture));
         view.findViewById(R.id.btnClosePreview).setOnClickListener(v -> dismiss());
         view.findViewById(R.id.btnShareCapture).setOnClickListener(v -> share());
-        view.findViewById(R.id.btnRetake).setOnClickListener(v -> confirmRetake());
+        TextView remove = view.findViewById(R.id.btnRetake);
+        if (isDeleteMode()) remove.setText(R.string.viewer_delete);
+        remove.setOnClickListener(v -> confirmRetake());
     }
 
     @Override
@@ -110,9 +127,13 @@ public class CapturePreviewDialog extends DialogFragment {
 
     private void confirmRetake() {
         new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(R.string.capture_retake_title)
-                .setMessage(R.string.capture_retake_message)
-                .setPositiveButton(R.string.capture_retake, (d, which) -> {
+                .setTitle(isDeleteMode() ? R.string.viewer_delete_title
+                        : R.string.capture_retake_title)
+                .setMessage(!isDeleteMode() ? R.string.capture_retake_message
+                        : uri(ARG_ORIGINAL) != null ? R.string.viewer_delete_both
+                        : R.string.viewer_delete_message)
+                .setPositiveButton(isDeleteMode() ? R.string.viewer_delete
+                        : R.string.capture_retake, (d, which) -> {
                     List<Uri> uris = new ArrayList<>();
                     uris.add(uri(ARG_SHOWN));
                     Uri original = uri(ARG_ORIGINAL);

@@ -10,13 +10,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/gt_camera_bar"
+
         android:fitsSystemWindows="true"
         app:liftOnScroll="false">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbarGallery"
             android:layout_width="match_parent"
-            android:layout_height="64dp"
+            android:layout_height="56dp"
             app:title="@string/app_name"
             app:titleTextColor="@color/gt_text" />
 
@@ -24,27 +25,39 @@
             android:id="@+id/layoutSearch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:hint="@string/search_photos"
+            android:layout_marginHorizontal="12dp"
+            app:hintEnabled="false"
             app:boxBackgroundColor="@color/gt_background"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusTopStart="12dp"
             app:boxStrokeColor="@color/gt_teal"
+            app:endIconMinSize="40dp"
             app:endIconMode="clear_text"
-            app:startIconDrawable="@drawable/ic_search">
+            app:startIconContentDescription="@string/search_photos"
+            app:startIconDrawable="@drawable/ic_search"
+            app:startIconMinSize="40dp">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etSearch"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="42dp"
+                android:imeOptions="actionSearch"
                 android:inputType="text"
-                android:textColor="@color/gt_text" />
+                android:minHeight="0dp"
+                android:paddingVertical="0dp"
+                android:hint="@string/gallery_search_hint"
+                android:textColor="@color/gt_text"
+                android:textSize="14sp" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/chipGroupFilter"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="4dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
             app:checkedButton="@+id/chipAll"
             app:selectionRequired="true"
             app:singleSelection="true">
@@ -53,11 +66,16 @@
                 android:id="@+id/chipAll"
                 style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
                 android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
                 android:maxLines="1"
+                android:minHeight="0dp"
+                android:paddingVertical="0dp"
                 android:text="@string/filter_all"
                 android:textColor="@color/chip_text"
+                android:textSize="13sp"
                 app:backgroundTint="@color/chip_bg"
                 app:strokeColor="@color/gt_teal" />
 
@@ -65,11 +83,16 @@
                 android:id="@+id/chipToday"
                 style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
                 android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
                 android:maxLines="1"
+                android:minHeight="0dp"
+                android:paddingVertical="0dp"
                 android:text="@string/filter_today"
                 android:textColor="@color/chip_text"
+                android:textSize="13sp"
                 app:backgroundTint="@color/chip_bg"
                 app:strokeColor="@color/gt_teal" />
 
@@ -77,11 +100,16 @@
                 android:id="@+id/chipWeek"
                 style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
                 android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
                 android:maxLines="1"
+                android:minHeight="0dp"
+                android:paddingVertical="0dp"
                 android:text="@string/filter_week"
                 android:textColor="@color/chip_text"
+                android:textSize="13sp"
                 app:backgroundTint="@color/chip_bg"
                 app:strokeColor="@color/gt_teal" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
@@ -92,6 +120,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:paddingHorizontal="13dp"
+        android:layout_marginTop="5dp"
         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
         app:layout_behavior="@string/appbar_scrolling_view_behavior"
         app:spanCount="3" />
@@ -117,8 +146,8 @@
             android:id="@+id/txtEmptyTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center"
             android:layout_marginTop="16dp"
+            android:gravity="center"
             android:text="@string/empty_title"
             android:textColor="@color/gt_text"
             android:textSize="16sp"
@@ -128,8 +157,8 @@
             android:id="@+id/txtEmptyMessage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center"
             android:layout_marginTop="8dp"
+            android:gravity="center"
             android:text="@string/empty_message"
             android:textColor="@color/gt_text_secondary" />
 
